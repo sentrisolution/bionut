@@ -1,0 +1,5 @@
+config.php
+app/data/
+uploads/*
+!uploads/.htaccess
+_dl/

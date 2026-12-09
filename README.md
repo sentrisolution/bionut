@@ -1,3 +1,13 @@
+# bionut.az
+
+**Canlı sayt artıq PHP CMS-dir: `cms/` qovluğu** (admin panel, AZ kökdə, EN `/en/`, RU `/ru/`). Quraşdırma və idarəetmə: `cms/README.md`.
+
+- `tools/cms_seed.py`: `tools/content.py`-dan `cms/install/seed.json` yaradır (ilkin məzmun, müştərinin 01.12.2026 düzəlişləri daxil).
+- `tools/cms_package.py`: hostinqə yüklənəcək `bionut-cms.zip` paketini yığır (config.php və baza olmadan).
+- Aşağıdakı statik generator (`tools/build.py`, `public/`) köhnə versiyadır, arxiv kimi saxlanılır.
+
+---
+
 # bionut.az — static corporate website
 
 A custom-built static site with no WordPress and no theme. EN is the default at the site root, AZ is under `/az/` and RU is under `/ru/`.

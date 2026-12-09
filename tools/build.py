@@ -214,8 +214,8 @@ def footer(c):
       </div>
     </div>
     <div class="footer-bottom">
-      <span>{e(C.COMPANY['copyright'])}</span>
-      <div class="footer-end">{lang_switch(c)}<a class="credit" href="https://sentri.az" target="_blank" rel="noopener">Created by Sentri Solutions</a></div>
+      <span class="footer-copy"><span>{e(C.COMPANY['copyright'])}</span><span class="sby">website by <a href="https://sentri.az/" target="_blank" rel="noopener"><i aria-hidden="true"></i>Sentri</a></span></span>
+      <div class="footer-end">{lang_switch(c)}</div>
     </div>
   </div>
 </footer>
