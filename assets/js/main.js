@@ -5,11 +5,24 @@
   doc.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Sticky header state */
+  /* Sticky header state (only colours change, header height stays fixed so the page never jumps) */
   var header = document.querySelector(".site-header");
-  function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 12); }
+  var ticking = false;
+  function onScroll() {
+    if (ticking || !header) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY, on = header.classList.contains("scrolled");
+      if (!on && y > 24) header.classList.add("scrolled");
+      else if (on && y < 4) header.classList.remove("scrolled");
+      ticking = false;
+    });
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* Print buttons (policy pages) */
+  document.querySelectorAll(".js-print").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
   /* Mobile menu */
   var toggle = document.querySelector(".menu-toggle");
@@ -169,14 +182,10 @@
     });
   }
 
-  /* Enquiry form: prefill + mailto composition */
-  var form = document.querySelector("#enquiry");
-  if (form) {
-    var params = new URLSearchParams(window.location.search);
-    var p = params.get("product");
-    if (p) { var sel = form.querySelector("#f-product"); if (sel && sel.querySelector('option[value="' + p + '"]')) sel.value = p; }
-    var c = params.get("cert");
-    if (c) { var msg = form.querySelector("#f-message"); if (msg && !msg.value) msg.value = form.getAttribute("data-cert-text").replace("%s", c); }
+  /* Enquiry form: validated in the browser, sent to the server (stored in the admin panel and emailed to sales) */
+  document.querySelectorAll("#enquiry, form.enquiry").forEach(function (form) {
+    var out = form.querySelector(".form-msg");
+    var btn = form.querySelector("button[type=submit]");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var ok = true;
@@ -185,17 +194,21 @@
         inp.closest(".field").classList.toggle("invalid", !valid);
         if (!valid) ok = false;
       });
-      var out = form.querySelector(".form-msg");
-      if (!ok) { out.textContent = form.getAttribute("data-required"); return; }
+      out.classList.remove("is-ok", "is-error");
+      if (!ok) { out.textContent = form.getAttribute("data-required"); out.classList.add("is-error"); return; }
+      var label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = form.getAttribute("data-sending");
       out.textContent = "";
-      var lines = [];
-      form.querySelectorAll("[data-label]").forEach(function (inp) {
-        var v = inp.tagName === "SELECT" ? inp.options[inp.selectedIndex].text : inp.value.trim();
-        if (v) lines.push(inp.getAttribute("data-label") + ": " + v);
-      });
-      var company = form.querySelector("#f-company").value.trim();
-      var subject = form.getAttribute("data-subject") + (company ? " | " + company : "");
-      window.location.href = "mailto:" + form.getAttribute("data-to") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { "X-Requested-With": "fetch" }, credentials: "same-origin" })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          out.textContent = res.message || "";
+          out.classList.add(res.ok ? "is-ok" : "is-error");
+          if (res.ok) { form.reset(); form.querySelectorAll(".invalid").forEach(function (f) { f.classList.remove("invalid"); }); }
+        })
+        .catch(function () { form.submit(); })
+        .then(function () { btn.disabled = false; btn.innerHTML = label; });
     });
-  }
+  });
 })();

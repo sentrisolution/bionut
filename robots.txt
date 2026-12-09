@@ -1,4 +1,6 @@
 User-agent: *
+Disallow: /admin/
+Disallow: /install/
 Allow: /
 
-Sitemap: https://bionut.az/sitemap.xml
+Sitemap: https://sentrisolution.github.io/bionut/sitemap.xml
