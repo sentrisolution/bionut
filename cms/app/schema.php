@@ -80,7 +80,7 @@ function schema_sql(array $entities, string $driver): array
 }
 
 /** Kodun tələb etdiyi sxem versiyası. Entity-lərə yeni cədvəl/sütun əlavə edəndə artırın. */
-const SCHEMA_VER = 2;
+const SCHEMA_VER = 3;
 
 /**
  * Quraşdırılmış saytda bazanı koda uyğunlaşdırır: çatışmayan cədvəlləri və sütunları yaradır,
@@ -114,8 +114,16 @@ function schema_sync(): void
         }
     }
     if ($ver < 2) schema_seed_v2();
+    if ($ver < 3) schema_seed_v3();
     DB::q('DELETE FROM settings WHERE k = ?', ['schema_ver']);
     DB::insert('settings', ['k' => 'schema_ver', 'v' => (string)SCHEMA_VER]);
+}
+
+/** v3: komandada Anar İsmayılov birinci, Rahib Rəhimov ikinci */
+function schema_seed_v3(): void
+{
+    DB::q("UPDATE team SET sort = 10 WHERE email = 'anar.ismayilov@bionut.az'");
+    DB::q("UPDATE team SET sort = 20 WHERE email = 'rahib.rahimov@bionut.az'");
 }
 
 /** v2: Qida təhlükəsizliyi siyasəti səhifəsi və menyuda alt bənd */

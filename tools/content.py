@@ -476,10 +476,10 @@ ABOUT = {
     "team_eyebrow": T("Leadership", "Rəhbərlik", "Руководство"),
     "team_h": T("Talk directly to our team", "Komandamızla birbaşa əlaqə", "Свяжитесь с нашей командой напрямую"),
     "team": [
-        {"name": T("Rahib Rahimov", "Rahib Rəhimov", "Рахиб Рагимов"), "initials": "RR",
-         "role": T("Management", "Rəhbərlik", "Руководство"), "email": "rahib.rahimov@bionut.az"},
         {"name": T("Anar Ismayilov", "Anar İsmayılov", "Анар Исмайылов"), "initials": "AI",
          "role": T("Management", "Rəhbərlik", "Руководство"), "email": "anar.ismayilov@bionut.az"},
+        {"name": T("Rahib Rahimov", "Rahib Rəhimov", "Рахиб Рагимов"), "initials": "RR",
+         "role": T("Management", "Rəhbərlik", "Руководство"), "email": "rahib.rahimov@bionut.az"},
     ],
     "facts": [
         ("2005", T("Founded in Gabala", "Qəbələdə təsis edilib", "Основана в Габале")),

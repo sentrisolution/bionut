@@ -76,8 +76,12 @@ $pointIcons = ['leaf', 'lab', 'package', 'globe', 'sprout'];
 
 <?php if ($show('marquee') && $marquee): ?>
 <div class="badges" aria-label="Bionut">
-  <div class="wrap badges-row">
-    <?php foreach ($marquee as $k => $m): ?><span class="badge"><i aria-hidden="true"><?= si(['leaf', 'finished', 'sprout', 'lab', 'package', 'globe'][$k % 6]) ?></i><?= e(tr($m, 'text')) ?></span><?php endforeach; ?>
+  <div class="badges-row">
+    <?php for ($copy = 0; $copy < 2; $copy++): ?>
+    <div class="badges-set"<?= $copy ? ' aria-hidden="true"' : '' ?>>
+      <?php foreach ($marquee as $k => $m): ?><span class="badge"><i aria-hidden="true"><?= si(['leaf', 'finished', 'sprout', 'lab', 'package', 'globe'][$k % 6]) ?></i><?= e(tr($m, 'text')) ?></span><?php endforeach; ?>
+    </div>
+    <?php endfor; ?>
   </div>
 </div>
 <?php endif; ?>
